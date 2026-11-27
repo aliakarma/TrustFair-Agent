@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper."
-title: "Label shift and anchor-based trust in federated logistic regression: code, data and results"
+title: "Anchor-based robust aggregation in federated learning excludes honest institutions whose outcome base rates differ: code, data and results"
 type: software
 authors:
   - family-names: "Syed"

@@ -1,4 +1,4 @@
-# Label shift and anchor-based trust in federated logistic regression
+# Anchor-based robust aggregation in federated learning excludes honest institutions whose outcome base rates differ
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](requirements.txt)
@@ -6,7 +6,7 @@
 [![Artifact: Reproducible](https://img.shields.io/badge/Artifact-Deterministic%20(20%20Seeds)-orange.svg)](#reproducibility--verification)
 
 > Empirical software artifact and evaluation suite for:  
-> **"Label shift and anchor-based trust in federated logistic regression: exclusion, estimand bias and a centered correction"**  
+> **"Anchor-based robust aggregation in federated learning excludes honest institutions whose outcome base rates differ"**  
 > *Toqeer Ali Syed, Muhammad Shoaib Siddiqui, and Ali Akarma*  
 
 ---
@@ -352,7 +352,7 @@ If you use this codebase, empirical benchmarks, or algorithmic corrections in yo
 
 ```bibtex
 @misc{syed2026labelshift,
-  title     = {Label shift and anchor-based trust in federated logistic regression: exclusion, estimand bias and a centered correction},
+  title     = {Anchor-based robust aggregation in federated learning excludes honest institutions whose outcome base rates differ},
   author    = {Syed, Toqeer Ali and Siddiqui, Muhammad Shoaib and Akarma, Ali},
   year      = {2026},
   note      = {Software and data repository: \url{https://github.com/aliakarma/TrustFair-Agent}}
