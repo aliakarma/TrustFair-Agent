@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = Path(os.environ.get('TF_RES', ROOT / 'results' / 'revision'))  # JAS revision: TF_RES=results/revision_jas
+RES = Path(os.environ.get('TF_RES', ROOT / 'results' / 'revision'))  # extended runs: TF_RES=results/extended
 TAB = RES / 'tables'
 STATES = ['wv', 'me', 'nm', 'ut', 'nd', 'ms']
 METRICS = ['f1', 'tpr_gap', 'worst_client_f1', 'recall_support', 'worst_group_recall', 'recall_majority',

@@ -8,7 +8,6 @@
 > Empirical software artifact and evaluation suite for:  
 > **"Label shift and anchor-based trust in federated logistic regression: exclusion, estimand bias and a centered correction"**  
 > *Toqeer Ali Syed, Muhammad Shoaib Siddiqui, and Ali Akarma*  
-> Submitted to the *Journal of Applied Statistics*.
 
 ---
 
@@ -79,11 +78,10 @@ The codebase investigates concrete, privacy-preserving remedies:
 │   ├── prepare_acs.py           # Census CSV parser -> data/acs/*.npz (features, weights, ancestry)
 │   ├── revision_experiments.py  # Full 20-seed experiment execution suite (all parts & ablations)
 │   ├── revision_analysis.py     # Paired bootstrap intervals, sensitivity analysis, LaTeX tables
-│   ├── jas_analysis.py          # Clustered PUMA regressions, permutation tests, calibration, tables
-│   ├── jas_mechanism.py         # Numerical verification of Proposition 1 (mechanism check)
-│   ├── jas_figures.py           # Generates TikZ/PGFPlots data files for manuscript figures
+│   ├── extended_analysis.py          # Clustered PUMA regressions, permutation tests, calibration, tables
+│   ├── mechanism_check.py         # Numerical verification of Proposition 1 (mechanism check)
+│   ├── figure_data.py           # Generates TikZ/PGFPlots data files for manuscript figures
 │   ├── check_reproduce.py       # Instant verification script (tests 8 core runs to 1e-12 tolerance)
-│   └── flatten_submission.py    # Self-contained LaTeX package flattener
 ├── data/
 │   └── acs/
 │       ├── raw/                 # ACS 2018 1-year PUMS zip archives (13 states) + SHA256SUMS
@@ -94,8 +92,8 @@ The codebase investigates concrete, privacy-preserving remedies:
 │   ├── runs.csv                 # Prototype benchmark run log
 │   ├── summary.json             # Prototype summary metrics
 │   ├── policy_checks.json       # Deterministic policy validation results
-│   ├── revision/                # Benchmark runs, ablation logs, and LaTeX tables for Revision 1
-│   └── revision_jas/            # Full JAS empirical outputs (20 seeds), timing records, tables,
+│   ├── revision/                # Benchmark runs, ablation logs, and LaTeX tables
+│   └── extended/                # Full extended empirical outputs (20 seeds), timing records, tables,
 │                                # and pre-registration protocol (heldout_prereg.md)
 ├── CITATION.cff                 # Machine-readable academic citation metadata
 ├── LICENSE                      # MIT Open-Source License
@@ -154,7 +152,7 @@ The evaluation tests client federations under Byzantine compromise across 20 fix
 
 - **Python**: `3.10.11` (compatible with Python $\ge 3.10$)
 - **Core Libraries**: `numpy==2.2.6`, `pandas==2.3.3`
-- **Statistical Analysis**: `scipy>=1.15.0` (required for bootstrap and hypothesis testing in `jas_analysis.py`)
+- **Statistical Analysis**: `scipy>=1.15.0` (required for bootstrap and hypothesis testing in `extended_analysis.py`)
 - **Optional**: `matplotlib` (only needed if generating visual plots from `experiment.py`)
 
 ### Virtual Environment Setup
@@ -232,10 +230,10 @@ Compares observed gradient cosine alignments with theoretical predictions derive
 
 ```bash
 # Linux / macOS
-TF_OUT=results/revision_jas python code/jas_mechanism.py
+TF_OUT=results/extended python code/mechanism_check.py
 
 # Windows (PowerShell)
-$env:TF_OUT="results/revision_jas"; python code/jas_mechanism.py
+$env:TF_OUT="results/extended"; python code/mechanism_check.py
 ```
 
 Outputs: `mechanism_check.json`, `mechanism_scatter.dat`, and `mechanism_points.dat`.
@@ -265,24 +263,24 @@ The experiment suite spans 20 seeds across 13 modular partitions.
 
 ```bash
 # Core state federation benchmarks and baselines
-TF_OUT=results/revision_jas python code/revision_experiments.py --part audit,main,g
-TF_OUT=results/revision_jas python code/revision_experiments.py --part anchor,match
-TF_OUT=results/revision_jas python code/revision_experiments.py --part puma
-TF_OUT=results/revision_jas python code/revision_experiments.py --part mlp
-TF_OUT=results/revision_jas python code/revision_experiments.py --part sens
-TF_OUT=results/revision_jas python code/revision_experiments.py --part variants,null,sens2
-TF_OUT=results/revision_jas python code/revision_experiments.py --part center,center_anchor,center_puma,heldout_center
-TF_OUT=results/revision_jas python code/revision_experiments.py --part weighted,anc,singh
-TF_OUT=results/revision_jas python code/revision_experiments.py --part heldout
-TF_OUT=results/revision_jas python code/revision_experiments.py --part disclose
-TF_OUT=results/revision_jas python code/revision_experiments.py --part partial
-TF_OUT=results/revision_jas python code/revision_experiments.py --part partial_puma
+TF_OUT=results/extended python code/revision_experiments.py --part audit,main,g
+TF_OUT=results/extended python code/revision_experiments.py --part anchor,match
+TF_OUT=results/extended python code/revision_experiments.py --part puma
+TF_OUT=results/extended python code/revision_experiments.py --part mlp
+TF_OUT=results/extended python code/revision_experiments.py --part sens
+TF_OUT=results/extended python code/revision_experiments.py --part variants,null,sens2
+TF_OUT=results/extended python code/revision_experiments.py --part center,center_anchor,center_puma,heldout_center
+TF_OUT=results/extended python code/revision_experiments.py --part weighted,anc,singh
+TF_OUT=results/extended python code/revision_experiments.py --part heldout
+TF_OUT=results/extended python code/revision_experiments.py --part disclose
+TF_OUT=results/extended python code/revision_experiments.py --part partial
+TF_OUT=results/extended python code/revision_experiments.py --part partial_puma
 ```
 
 #### Windows (PowerShell)
 
 ```powershell
-$env:TF_OUT = "results/revision_jas"
+$env:TF_OUT = "results/extended"
 python code/revision_experiments.py --part audit,main,g
 python code/revision_experiments.py --part anchor,match
 python code/revision_experiments.py --part puma
@@ -298,21 +296,21 @@ python code/revision_experiments.py --part partial_puma
 ```
 
 > [!NOTE]
-> **Computational Budget**: Running all experimental parts takes approximately **5.2 CPU-hours** on an AMD Ryzen 5 5600H processor. Parts are independent and can be executed concurrently in separate terminal sessions. Execution timing and platform metadata are automatically written to `results/revision_jas/env_<parts>.json`.
+> **Computational Budget**: Running all experimental parts takes approximately **5.2 CPU-hours** on an AMD Ryzen 5 5600H processor. Parts are independent and can be executed concurrently in separate terminal sessions. Execution timing and platform metadata are automatically written to `results/extended/env_<parts>.json`.
 
 ### 3. Statistical Analysis & Table Generation
 
-Generates paired bootstrap confidence intervals (10,000 resamples), clustered regressions, calibration metrics, and publication-ready LaTeX tables in `results/revision_jas/tables/`:
+Generates paired bootstrap confidence intervals (10,000 resamples), clustered regressions, calibration metrics, and publication-ready LaTeX tables in `results/extended/tables/`:
 
 ```bash
 # Linux / macOS
-TF_RES=results/revision_jas python code/revision_analysis.py
-TF_RES=results/revision_jas python code/jas_analysis.py
+TF_RES=results/extended python code/revision_analysis.py
+TF_RES=results/extended python code/extended_analysis.py
 
 # Windows (PowerShell)
-$env:TF_RES = "results/revision_jas"
+$env:TF_RES = "results/extended"
 python code/revision_analysis.py
-python code/jas_analysis.py
+python code/extended_analysis.py
 ```
 
 ### 4. Manuscript Figure Data Generation
@@ -321,11 +319,11 @@ Computes institution-level mean weights under standard vs. centered cosine aggre
 
 ```bash
 # Linux / macOS
-TF_RES=results/revision_jas python code/jas_figures.py
+TF_RES=results/extended python code/figure_data.py
 
 # Windows (PowerShell)
-$env:TF_RES = "results/revision_jas"
-python code/jas_figures.py
+$env:TF_RES = "results/extended"
+python code/figure_data.py
 ```
 
 ---
@@ -333,9 +331,9 @@ python code/jas_figures.py
 ## Reproducibility & Verification Guarantee
 
 - **Deterministic Execution**: All seed sequences (`1001` to `1020`) and sample splits are hardcoded.
-- **Zero Hallucination or Extrapolation**: Every metric, confidence interval, and $p$-value reported in the manuscript corresponds to an exact entry in `results/revision_jas/jas_numbers.json` and `results/revision_jas/tables/*.tex`.
+- **Zero Hallucination or Extrapolation**: Every metric, confidence interval, and $p$-value reported in the manuscript corresponds to an exact entry in `results/extended/extended_numbers.json` and `results/extended/tables/*.tex`.
 - **Integrity Checksums**: Raw microdata archives in `data/acs/raw/` are tracked and validated against `data/acs/raw/SHA256SUMS`.
-- **Pre-Registration**: The hypotheses and analytical protocol for the 6 held-out validation states were frozen prior to model evaluation and are documented in [results/revision_jas/heldout_prereg.md](results/revision_jas/heldout_prereg.md).
+- **Pre-Registration**: The hypotheses and analytical protocol for the 6 held-out validation states were frozen prior to model evaluation and are documented in [results/extended/heldout_prereg.md](results/extended/heldout_prereg.md).
 
 ---
 
@@ -353,12 +351,11 @@ The benchmark utilizes the **American Community Survey (ACS) 2018 1-Year Public 
 If you use this codebase, empirical benchmarks, or algorithmic corrections in your research, please cite the associated manuscript:
 
 ```bibtex
-@article{syed2026labelshift,
+@misc{syed2026labelshift,
   title     = {Label shift and anchor-based trust in federated logistic regression: exclusion, estimand bias and a centered correction},
   author    = {Syed, Toqeer Ali and Siddiqui, Muhammad Shoaib and Akarma, Ali},
-  journal   = {Journal of Applied Statistics},
   year      = {2026},
-  note      = {Submitted. Software and data repository: \url{https://github.com/aliakarma/TrustFair-Agent}}
+  note      = {Software and data repository: \url{https://github.com/aliakarma/TrustFair-Agent}}
 }
 ```
 

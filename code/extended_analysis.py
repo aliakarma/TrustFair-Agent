@@ -1,10 +1,10 @@
-"""Tables and numbers added for the JAS revision. Run after revision_analysis.py (both with TF_RES set):
+"""Tables and numbers for the extended experiments. Run after revision_analysis.py (both with TF_RES set):
 
-    TF_RES=results/revision_jas python code/revision_analysis.py
-    TF_RES=results/revision_jas python code/jas_analysis.py
+    TF_RES=results/extended python code/revision_analysis.py
+    TF_RES=results/extended python code/extended_analysis.py
 
 Reads the run files in TF_RES and writes LaTeX rows to TF_RES/tables/ and every quoted number to
-TF_RES/jas_numbers.json. Unit of analysis: the seed (rotated attackers averaged within a seed first).
+TF_RES/extended_numbers.json. Unit of analysis: the seed (rotated attackers averaged within a seed first).
 """
 import itertools
 import json
@@ -16,7 +16,7 @@ import pandas as pd
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = Path(os.environ.get('TF_RES', ROOT / 'results' / 'revision_jas'))
+RES = Path(os.environ.get('TF_RES', ROOT / 'results' / 'extended'))
 TAB = RES / 'tables'
 ST = ['wv', 'me', 'nm', 'ut', 'nd', 'ms']
 HO = ['wy', 'ak', 'sd', 'de', 'ri', 'mt']
@@ -553,7 +553,7 @@ def main():
     fixes(main_runs, anchor_runs); null_and_gate(main_runs); variants(main_runs); sens2(); robustness(main_runs)
     heldout(); disclosure(main_runs); singh(main_runs); partial()
     N['mechanism'] = json.loads((RES / 'mechanism_check.json').read_text())
-    (RES / 'jas_numbers.json').write_text(json.dumps(N, indent=1))
+    (RES / 'extended_numbers.json').write_text(json.dumps(N, indent=1))
     print('written', len(N), 'groups')
 
 

@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from experiment import sigmoid, gen, grad, train, f1  # noqa: E402  (prototype generator and learner)
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(os.environ.get('TF_OUT', ROOT / 'results' / 'revision'))  # JAS revision: TF_OUT=results/revision_jas
+OUT = Path(os.environ.get('TF_OUT', ROOT / 'results' / 'revision'))  # extended runs: TF_OUT=results/extended
 SEEDS = list(range(1001, 1021))          # 20 seeds, fixed before any revision run
 ORIG_SEEDS = [41, 107, 233, 509, 811]    # seeds of the prototype
 TUNE_SEED = 999                          # used only to choose the MLP learning rate, never reported
@@ -44,7 +44,7 @@ MODEL = dict(kind='logreg', hidden=16, lr=0.25)
 ACS_CLIENTS = ['wv', 'me', 'nm', 'ut', 'nd', 'ms']
 ACS_ANCHOR = 'vt'
 VALIDATION_RULES = ['cpq', 'cpqj']      # the only rules that read client validation reports
-# Variants added for the JAS revision. Defaults reproduce the original runs exactly.
+# Variants added for the extended experiments. Defaults reproduce the original runs exactly.
 #   nobias: trust cosine computed without the intercept coordinate (last parameter)
 #   prior: anchor records reweighted so the anchor's employment rate equals the federation's pooled rate
 #   guard: 'point' (Eq. 7) or 'ci' (readmit only if every group's lower bound dJ - z se is at least -delta)
@@ -910,7 +910,7 @@ def mlp_grid(seeds=SEEDS):
     MODEL.update(kind='mlp')
     try:
         tune = {}
-        for lr in (0.1, 0.25, 0.5, 1.0, 2.0, 4.0):  # JAS revision: grid extended past 1.0
+        for lr in (0.1, 0.25, 0.5, 1.0, 2.0, 4.0):  # extended runs: grid extended past 1.0
             MODEL['lr'] = lr
             cl, anc = acs(TUNE_SEED)
             w0 = init_params(cl[0]['xtr'].shape[1], TUNE_SEED)
@@ -1002,7 +1002,7 @@ def _conds(K, fams):
 
 
 def variants_grid(seeds=SEEDS, only=None):
-    """JAS revision variants on the ACS state federation (Vermont anchor, 30 rounds) and, for FedVal, the synthetic
+    """Extended variants on the ACS state federation (Vermont anchor, 30 rounds) and, for FedVal, the synthetic
     proxy: intercept-free trust cosine, prior-shift-corrected anchor, interval guard, FedVal with the per-sample MAD of
     Eq. 4, a slow-start sign-flip attacker and min-max with the inverse standard deviation."""
     rows, K = [], len(ACS_CLIENTS)
@@ -1279,7 +1279,7 @@ def main(parts):
 
 
 ALL_PARTS = ['audit', 'main', 'anchor', 'match', 'puma', 'mlp', 'sens', 'g']
-# JAS revision parts, run by name: variants, null, sens2, weighted, anc, heldout, disclose
+# Extended parts, run by name: variants, null, sens2, weighted, anc, heldout, disclose
 
 if __name__ == '__main__':
     parts = set(sys.argv[sys.argv.index('--part') + 1].split(',')) if '--part' in sys.argv else set(ALL_PARTS)

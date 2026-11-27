@@ -1,7 +1,7 @@
-"""Plot data for Figures 3 and 4 of the JAS manuscript: mean aggregation weight per institution with the standard and
-the centered cosine, clean condition, mean over 20 seeds. Run after the experiments (TF_RES as for jas_analysis.py):
+"""Plot data for Figures 3 and 4 of the paper: mean aggregation weight per institution with the standard and
+the centered cosine, clean condition, mean over 20 seeds. Run after the experiments (TF_RES as for extended_analysis.py):
 
-    TF_RES=results/revision_jas python code/jas_figures.py
+    TF_RES=results/extended python code/figure_data.py
 
 Writes TF_RES/weights_center_acs.dat (six states, sorted by employment rate) and TF_RES/puma_center.dat (89 PUMAs).
 """
@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = Path(os.environ.get('TF_RES', ROOT / 'results' / 'revision_jas'))
+RES = Path(os.environ.get('TF_RES', ROOT / 'results' / 'extended'))
 ST = ['wv', 'me', 'nm', 'ut', 'nd', 'ms']  # client order of the state federation (revision_experiments.ACS_CLIENTS)
 RULES = ['fltrust', 'anchor', 'cpqj']
 

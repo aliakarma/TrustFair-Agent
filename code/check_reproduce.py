@@ -1,4 +1,4 @@
-"""Check that the JAS-revision code reproduces the original results/revision/runs.csv for a sample of runs.
+"""Check that the extended code reproduces the original results/revision/runs.csv for a sample of runs.
 Run from the project root:  python code/check_reproduce.py   (exit 1 on any mismatch)."""
 import sys
 from pathlib import Path

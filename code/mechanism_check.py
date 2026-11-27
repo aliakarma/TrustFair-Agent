@@ -1,4 +1,4 @@
-"""Numerical check of the label-shift approximation of anchor trust (Proposition 1 of the JAS manuscript).
+"""Numerical check of the label-shift approximation of anchor trust (Proposition 1 of the paper).
 
 For logistic regression the gradient is g = mean_i x_i (p_i - y_i). If an institution differs from the anchor only in
 its outcome base rate, its residuals shift by about -Delta_k = -(ybar_k - ybar_0) on every record, so its gradient is
@@ -10,7 +10,7 @@ compares the measured cosine between each state's local gradient and the anchor 
 rule) with both predictions, computed from the data's base rates only. It also reports the cosine after removing the
 base-rate direction (each gradient minus its intercept coordinate times its own mean feature vector).
 
-Run from the project root:  TF_OUT=results/revision_jas python code/jas_mechanism.py
+Run from the project root:  TF_OUT=results/extended python code/mechanism_check.py
 Output: <TF_OUT>/mechanism_check.json, <TF_OUT>/mechanism_scatter.dat and <TF_OUT>/mechanism_points.dat
 """
 import json

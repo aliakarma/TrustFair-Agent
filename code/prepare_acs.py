@@ -7,7 +7,7 @@ Output: data/acs/acs_<state>.npz with X (model features), y (employed, ESR==1), 
 Task  : the ACSEmployment definition of Ding et al. (2021), restricted to ages 16 to 90.
         The disability indicators DIS, DEAR, DEYE and DREM are kept out of X (audit-only labels).
 Run   : python code/prepare_acs.py   (from the project root)
-JAS revision: existing acs_<state>.npz files are never rewritten. The run also writes acs_<state>_w.npz (person
+Extended runs: existing acs_<state>.npz files are never rewritten. The run also writes acs_<state>_w.npz (person
         weight PWGTP and the 80 replicate weights PWGTP1-80, same row order) and acs_<state>_anc.npz (the same
         features plus ancestry ANC, one-hot), and builds the six held-out states WY, AK, SD, DE, RI, MT.
 """
