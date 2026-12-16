@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="14" viewBox="0 0 1200 14" aria-hidden="true">
+  <defs>
+    <linearGradient id="line" x1="0" x2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#22D3EE" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.8"/>
+      <stop offset="0.8" stop-color="#10B981" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  </defs>
+  <rect x="0" y="6.25" width="1200" height="1.5" rx="0.75" fill="url(#line)"/>
+  <circle cy="7" r="5" fill="#22D3EE" opacity="0.8" filter="url(#glow)">
+    <animate attributeName="cx" values="40;1160;40" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#22D3EE;#A78BFA;#10B981;#A78BFA;#22D3EE" dur="9s" repeatCount="indefinite"/>
+  </circle>
+  <circle cy="7" r="2" fill="#F1F5F9">
+    <animate attributeName="cx" values="40;1160;40" dur="9s" repeatCount="indefinite"/>
+  </circle>
+</svg>

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Anchor-Based Aggregation Under Label Shift</title>
+  <desc id="desc">Animated banner: an anchor server with six orbiting federated institutions whose trust weights rise and fall, alongside verified repository facts.</desc>
+  <defs>
+    <clipPath id="frame"><rect x="0" y="0" width="1200" height="300" rx="16"/></clipPath>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#172033" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowL" cx="0.13" cy="0.47" r="0.42">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="0.85" cy="0.1" r="0.5">
+      <stop offset="0" stop-color="#6366F1" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" x2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#22D3EE"/>
+      <stop offset="0.6" stop-color="#A78BFA"/>
+      <stop offset="0.85" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" x2="1">
+      <stop offset="0" stop-color="#F1F5F9"/>
+      <stop offset="1" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="300" fill="#0B1020"/>
+    <rect width="1200" height="300" fill="url(#grid)"/>
+    <rect width="1200" height="300" fill="url(#glowL)"/>
+    <rect width="1200" height="300" fill="url(#glowR)"/>
+    <rect x="0" y="0" width="1200" height="2" fill="url(#hair)"/>
+    <rect x="0" y="298" width="1200" height="2" fill="url(#hair)"/>
+
+    <!-- tracer on top hairline -->
+    <circle r="6" fill="#22D3EE" filter="url(#blur)">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M0 1 H1200"/>
+    </circle>
+    <circle r="2.2" fill="#E0F2FE">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M0 1 H1200"/>
+    </circle>
+
+    <!-- ===== Emblem: anchor server + six institutions ===== -->
+    <g transform="translate(150 150)">
+      <circle r="62" fill="#22D3EE" opacity="0.10">
+        <animate attributeName="r" values="52;66;52" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.16;0.04;0.16" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="104" fill="none" stroke="#1E293B" stroke-width="1"/>
+      <g>
+        <circle r="96" fill="none" stroke="#6366F1" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 9"/>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="60s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle r="78" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="10 6"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- orbiting institutions; opacity = illustrative trust weight -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="48s" repeatCount="indefinite"/>
+        <g stroke-width="1.4">
+          <line x1="0" y1="0" x2="78" y2="0" stroke="#10B981" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.6;0.25;0.6" dur="5s" repeatCount="indefinite"/></line>
+          <line x1="0" y1="0" x2="39" y2="67.5" stroke="#22D3EE" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.6;0.3;0.6" dur="6s" repeatCount="indefinite"/></line>
+          <line x1="0" y1="0" x2="-39" y2="67.5" stroke="#F59E0B" stroke-opacity="0.3"><animate attributeName="stroke-opacity" values="0.35;0.04;0.35" dur="4.5s" repeatCount="indefinite"/></line>
+          <line x1="0" y1="0" x2="-78" y2="0" stroke="#A78BFA" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.55;0.2;0.55" dur="5.5s" repeatCount="indefinite"/></line>
+          <line x1="0" y1="0" x2="-39" y2="-67.5" stroke="#10B981" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.6;0.3;0.6" dur="6.5s" repeatCount="indefinite"/></line>
+          <line x1="0" y1="0" x2="39" y2="-67.5" stroke="#F59E0B" stroke-opacity="0.3"><animate attributeName="stroke-opacity" values="0.3;0.03;0.3" dur="5s" repeatCount="indefinite"/></line>
+        </g>
+        <g fill="#0F172A" stroke-width="2">
+          <circle cx="78" cy="0" r="9" stroke="#10B981"/>
+          <circle cx="39" cy="67.5" r="9" stroke="#22D3EE"/>
+          <circle cx="-39" cy="67.5" r="9" stroke="#F59E0B"><animate attributeName="opacity" values="1;0.35;1" dur="4.5s" repeatCount="indefinite"/></circle>
+          <circle cx="-78" cy="0" r="9" stroke="#A78BFA"/>
+          <circle cx="-39" cy="-67.5" r="9" stroke="#10B981"/>
+          <circle cx="39" cy="-67.5" r="9" stroke="#F59E0B"><animate attributeName="opacity" values="1;0.3;1" dur="5s" repeatCount="indefinite"/></circle>
+        </g>
+        <g>
+          <circle cx="78" cy="0" r="3.2" fill="#34D399"/>
+          <circle cx="39" cy="67.5" r="3.2" fill="#38BDF8"/>
+          <circle cx="-39" cy="67.5" r="3.2" fill="#FBBF24"><animate attributeName="r" values="3.2;1.2;3.2" dur="4.5s" repeatCount="indefinite"/></circle>
+          <circle cx="-78" cy="0" r="3.2" fill="#A78BFA"/>
+          <circle cx="-39" cy="-67.5" r="3.2" fill="#34D399"/>
+          <circle cx="39" cy="-67.5" r="3.2" fill="#FBBF24"><animate attributeName="r" values="3.2;1.2;3.2" dur="5s" repeatCount="indefinite"/></circle>
+        </g>
+      </g>
+
+      <!-- packet travelling on the inner orbit -->
+      <circle r="3" fill="#22D3EE">
+        <animateMotion dur="9s" repeatCount="indefinite" path="M78 0 A78 78 0 1 1 -78 0 A78 78 0 1 1 78 0"/>
+      </circle>
+
+      <!-- anchor server node -->
+      <circle r="31" fill="#0F172A" stroke="#22D3EE" stroke-width="2"/>
+      <circle r="25" fill="none" stroke="#1E293B" stroke-width="1"/>
+      <g fill="none" stroke="#E0F2FE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="0" cy="-13" r="4"/>
+        <line x1="0" y1="-9" x2="0" y2="16"/>
+        <line x1="-8" y1="-3" x2="8" y2="-3"/>
+        <path d="M-14 5 Q-13 17 0 17 Q13 17 14 5"/>
+        <path d="M-17 9 L-14 4 L-10 8"/>
+        <path d="M17 9 L14 4 L10 8"/>
+      </g>
+    </g>
+
+    <!-- ===== Text block ===== -->
+    <g transform="translate(300 40)">
+      <rect x="0" y="0" width="246" height="26" rx="13" fill="#0F172A" stroke="#1E293B"/>
+      <circle cx="16" cy="13" r="4" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="16" cy="13" r="4" fill="none" stroke="#10B981">
+        <animate attributeName="r" values="4;9;4" dur="1.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0;0.8" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="30" y="17.5" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12" fill="#94A3B8" letter-spacing="0.6">deterministic · seeds 1001–1020</text>
+    </g>
+
+    <text x="300" y="110" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" fill="url(#titleGrad)">Anchor-Based Aggregation Under Label Shift</text>
+    <text x="300" y="142" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-style="italic" fill="#94A3B8">Anchor trust filters in federated learning can exclude honest institutions whose outcome base rates differ</text>
+
+    <!-- ===== Metric cards (verified repository facts) ===== -->
+    <g font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif">
+      <g transform="translate(300 178)">
+        <rect width="200" height="78" rx="10" fill="#111827" stroke="#1E293B"/>
+        <rect width="4" height="78" rx="2" fill="#22D3EE"/>
+        <text x="20" y="38" font-size="26" font-weight="700" fill="#F1F5F9">10</text>
+        <text x="20" y="61" font-size="12.5" fill="#94A3B8">aggregation rules compared</text>
+      </g>
+      <g transform="translate(515 178)">
+        <rect width="200" height="78" rx="10" fill="#111827" stroke="#1E293B"/>
+        <rect width="4" height="78" rx="2" fill="#10B981"/>
+        <text x="20" y="38" font-size="26" font-weight="700" fill="#F1F5F9">13 · 89</text>
+        <text x="20" y="61" font-size="12.5" fill="#94A3B8">ACS states · PUMA clients</text>
+      </g>
+      <g transform="translate(730 178)">
+        <rect width="200" height="78" rx="10" fill="#111827" stroke="#1E293B"/>
+        <rect width="4" height="78" rx="2" fill="#A78BFA"/>
+        <text x="20" y="38" font-size="26" font-weight="700" fill="#F1F5F9">20 seeds</text>
+        <text x="20" y="61" font-size="12.5" fill="#94A3B8">rotated attacker identities</text>
+      </g>
+      <g transform="translate(945 178)">
+        <rect width="200" height="78" rx="10" fill="#111827" stroke="#1E293B"/>
+        <rect width="4" height="78" rx="2" fill="#F59E0B"/>
+        <text x="20" y="38" font-size="26" font-weight="700" fill="#F1F5F9">8 / 8</text>
+        <text x="20" y="61" font-size="12.5" fill="#94A3B8">runs reproduced at 1e-12</text>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="16" fill="none" stroke="#1E293B"/>
+</svg>

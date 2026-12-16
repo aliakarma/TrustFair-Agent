@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="100" viewBox="0 0 1200 100" role="img" aria-labelledby="ftitle">
+  <title id="ftitle">Anchor-Based Aggregation Under Label Shift: code, data and results. MIT License.</title>
+  <defs>
+    <clipPath id="fclip"><rect width="1200" height="100" rx="14"/></clipPath>
+    <pattern id="fgrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#172033"/>
+    </pattern>
+    <linearGradient id="ftop" x1="0" x2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fsweep" x1="0" x2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E0F2FE"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fclip)">
+    <rect width="1200" height="100" fill="#0B1020"/>
+    <rect width="1200" height="100" fill="url(#fgrid)"/>
+    <rect width="1200" height="2" fill="url(#ftop)"/>
+    <rect y="0" width="220" height="2" fill="url(#fsweep)">
+      <animate attributeName="x" values="-220;1200" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <g transform="translate(60 50)" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle r="22" stroke="#1E293B" stroke-width="1.5"/>
+      <circle cx="0" cy="-9" r="3"/>
+      <line x1="0" y1="-6" x2="0" y2="11"/>
+      <line x1="-6" y1="-2" x2="6" y2="-2"/>
+      <path d="M-10 4 Q-9 12 0 12 Q9 12 10 4"/>
+    </g>
+    <text x="100" y="45" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#F1F5F9">Anchor-Based Aggregation Under Label Shift</text>
+    <text x="100" y="70" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#94A3B8">Code, data and results for the manuscript by Syed, Siddiqui and Akarma · ACS PUMS 2018 benchmark</text>
+    <g transform="translate(1040 36)">
+      <rect width="110" height="28" rx="14" fill="#111827" stroke="#6366F1" stroke-opacity="0.7"/>
+      <text x="55" y="18.5" text-anchor="middle" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="12.5" fill="#A78BFA">MIT License</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="99" rx="14" fill="none" stroke="#1E293B"/>
+</svg>
